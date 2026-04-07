@@ -1,0 +1,44 @@
+{
+  "skill_name": "spec-expert",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to write a spec for a feature where users can reset their password. We'll send a magic link to their email. Write me a proper spec for it.",
+      "expected_output": "A single-file or requirements.md spec with Purpose, Scope, Requirements (SHALL statements using EARS patterns), and acceptance criteria (GIVEN/WHEN/THEN) covering happy paths and error paths including expired links, unknown email addresses, already-used links, and rate limiting.",
+      "files": [],
+      "expectations": [
+        "Uses SHALL statements following EARS syntax",
+        "Includes at least one GIVEN/WHEN/THEN scenario",
+        "Covers an error path (expired link, invalid email, etc.)",
+        "Has an Out of Scope section",
+        "Requirements describe behavior, not implementation (no 'use SendGrid' or similar)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can you review this spec and tell me what's wrong with it?\n\n# Notifications Feature Spec\n\n## Requirements\n\n- Users should get notified when things happen\n- Notifications should be fast\n- The system should handle errors appropriately\n- Add a notification bell in the UI\n- Use websockets for real-time updates",
+      "expected_output": "A structured spec review identifying: vague requirements ('things happen', 'fast', 'appropriately'), missing testable thresholds, implementation prescription (websockets in requirements), missing acceptance criteria, missing scope, missing error paths. Should offer corrected versions of the requirements.",
+      "files": [],
+      "expectations": [
+        "Identifies vague qualifiers ('things happen', 'fast', 'appropriately') as blockers",
+        "Flags 'use websockets' as implementation leakage that belongs in design",
+        "Points out missing GIVEN/WHEN/THEN acceptance criteria",
+        "Offers corrected/improved versions of at least some requirements",
+        "Uses severity levels (blocker/warning/suggestion) or equivalent categorization"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What's the difference between requirements.md, design.md, and tasks.md in spec-driven development? When do I need all three vs just one file?",
+      "expected_output": "Clear explanation of the three-document model: requirements.md = what & why (SHALL statements, GIVEN/WHEN/THEN), design.md = how (architecture, data models, API contracts), tasks.md = work (numbered implementation checklist). Guidance on when to use the full model vs a single-file spec.",
+      "files": [],
+      "expectations": [
+        "Explains that requirements.md is about what/why and uses SHALL statements",
+        "Explains that design.md is about how (architecture, data models)",
+        "Explains that tasks.md is the implementation checklist",
+        "Gives guidance on when the three-doc model is vs isn't needed",
+        "Mentions the human review gate between phases"
+      ]
+    }
+  ]
+}
